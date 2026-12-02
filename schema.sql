@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS leads (id INTEGER PRIMARY KEY AUTOINCREMENT, skapad TEXT NOT NULL, namn TEXT, telefon TEXT, epost TEXT, adress TEXT, ort TEXT, postnr TEXT, tjanst TEXT, objekt TEXT, tidsplan TEXT, agande TEXT, kvalificerad INTEGER DEFAULT 0, meddelande TEXT, sida TEXT, utm TEXT, ip_land TEXT, portal INTEGER DEFAULT 0);

@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /tack/
+Disallow: /api/
+
+Sitemap: https://offert.haningemaleri.se/sitemap.xml
