@@ -45,7 +45,7 @@
       var ud = {};
       if (lead.email) ud.email = lead.email;
       if (lead.phone) ud.phone_number = lead.phone;
-      dl.push({ event: "generate_lead", lead_service: lead.tjanst, lead_qualified: lead.kvalificerad ? "ja" : "nej", user_data: ud });
+      dl.push({ event: "generate_lead", lead_source: lead.kalla || "Hemsidan", lead_service: lead.tjanst, lead_qualified: lead.kvalificerad ? "ja" : "nej", user_data: ud });
       var hi = document.getElementById("tack-namn");
       if (hi && lead.fornamn) hi.textContent = "Tack " + lead.fornamn + "!";
     }

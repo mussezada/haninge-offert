@@ -2,7 +2,7 @@ import json, os, html
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 BASE = "https://offert.haningemaleri.se"
-GTM_ID = ""  # fylls i när Tag Manager-containern finns
+GTM_ID = "GTM-WN6FVR43"
 TEL, TEL_H = "+46720073807", "072-007 38 07"
 MAIL = "info@haningemaleri.se"
 FIRMA = "Haninge Måleri & Bygg AB"
@@ -254,8 +254,8 @@ def footer():
 <p><b>Vi använder cookies</b> för att mäta hur sidan och våra annonser fungerar. Du väljer själv. <a href="/integritetspolicy/#cookies">Läs mer om cookies</a></p>
 <div class="row"><button class="btn btn-plain" type="button" data-consent="necessary">Bara nödvändiga</button><button class="btn btn-red" type="button" data-consent="all">Godkänn alla</button></div>
 </div>
-<script src="/assets/quiz.js?v=1" defer></script>
-<script src="/assets/site.js?v=1" defer></script>
+<script src="/assets/quiz.js?v=2" defer></script>
+<script src="/assets/site.js?v=2" defer></script>
 </body></html>"""
 
 def gtm_noscript():
