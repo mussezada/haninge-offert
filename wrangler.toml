@@ -11,3 +11,5 @@ database_id = "b99515f1-6218-4247-aa10-4e8f08e8b79c"
 PORTAL_URL = "https://rkpevursiojuxgeibshr.supabase.co"
 PORTAL_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJrcGV2dXJzaW9qdXhnZWlic2hyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5NzEwNTcsImV4cCI6MjA4ODU0NzA1N30.fcgt0h9srF10u6u19iSyk_MnPj5k8Zk70w3-g4t6svA"
 # PORTAL_FORM_KEY sätts som hemlighet (secret) i Cloudflare Pages
+META_PIXEL_ID = "40362513796725809"
+# META_CAPI_TOKEN sätts som hemlighet (secret) i Cloudflare Pages

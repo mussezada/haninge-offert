@@ -33,6 +33,8 @@ export async function onRequestPost({ request, env }) {
     meddelande: clip(f.get("meddelande"), 3000),
     sida: clip(f.get("sida"), 200),
     utm: clip(f.get("utm"), 600),
+    event_id: clip(f.get("event_id"), 60),
+    samtycke: f.get("samtycke") === "1",
     skapad: new Date().toISOString(),
     ip_land: request.cf && request.cf.country ? request.cf.country : "",
   };
@@ -91,6 +93,46 @@ export async function onRequestPost({ request, env }) {
       portal = r.ok && j && j.success === true;
       if (!portal) console.log("Portal-fel", r.status, JSON.stringify(j));
     } catch (e) { console.log("Portal-fel", e && e.message); }
+  }
+
+
+  // Meta Conversions API: Lead från servern, dedupliceras mot pixelns Lead via event_id.
+  // Skickas bara om besökaren godkänt alla cookies (samma regel som pixeln i GTM).
+  if (env.META_PIXEL_ID && env.META_CAPI_TOKEN && lead.samtycke && lead.event_id) {
+    try {
+      const sha = async (v) => {
+        if (!v) return undefined;
+        const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(v));
+        return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+      };
+      const cookies = Object.fromEntries((request.headers.get("cookie") || "").split(/;\s*/).filter(Boolean).map((c) => { const i = c.indexOf("="); return [c.slice(0, i), decodeURIComponent(c.slice(i + 1))]; }));
+      const up = new URLSearchParams(lead.utm);
+      let fbc = cookies._fbc;
+      if (!fbc && up.get("fbclid")) fbc = "fb.1." + Date.now() + "." + up.get("fbclid");
+      let ph = lead.telefon.replace(/\D/g, "");
+      if (ph.startsWith("0")) ph = "46" + ph.slice(1);
+      const namn = lead.namn.toLowerCase().split(/\s+/);
+      const ud = {
+        em: [await sha(lead.epost.toLowerCase())], ph: [await sha(ph)],
+        fn: [await sha(namn[0])], ln: namn.length > 1 ? [await sha(namn[namn.length - 1])] : undefined,
+        zp: [await sha(lead.postnr.replace(/\D/g, ""))], ct: [await sha(lead.ort.toLowerCase().replace(/[^a-zåäö]/g, ""))],
+        country: [await sha("se")],
+        client_ip_address: request.headers.get("cf-connecting-ip") || undefined,
+        client_user_agent: request.headers.get("user-agent") || undefined,
+        fbp: cookies._fbp || undefined, fbc: fbc || undefined,
+      };
+      Object.keys(ud).forEach((k) => ud[k] === undefined && delete ud[k]);
+      const body = { data: [{
+        event_name: "Lead", event_time: Math.floor(Date.now() / 1000), event_id: lead.event_id,
+        action_source: "website", event_source_url: "https://offert.haningemaleri.se" + (lead.sida || "/"),
+        user_data: ud, custom_data: { content_name: lead.tjanst || "Offert", lead_kvalificerad: lead.kvalificerad ? "ja" : "nej" },
+      }] };
+      if (env.META_TEST_EVENT_CODE) body.test_event_code = env.META_TEST_EVENT_CODE;
+      const r = await fetch("https://graph.facebook.com/v21.0/" + env.META_PIXEL_ID + "/events?access_token=" + encodeURIComponent(env.META_CAPI_TOKEN), {
+        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+      });
+      if (!r.ok) console.log("CAPI-fel", r.status, await r.text());
+    } catch (e) { console.log("CAPI-fel", e && e.message); }
   }
 
   if (env.DB && saved) {
