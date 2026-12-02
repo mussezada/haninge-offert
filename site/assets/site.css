@@ -308,3 +308,11 @@ blockquote{margin:0;padding-left:18px;border-left:4px solid var(--red);font-size
 .q-opt span{min-width:0}
 @media (max-width:520px){.q-opts{grid-template-columns:minmax(0,1fr)}.q-opt{min-height:54px}}
 .q-opt.sel{background:#fff4ec}
+
+/* Tjänsteval: en rad per alternativ, rubrik och småtext på var sin rad utan radbrytning */
+.q-opts.svc{gap:8px}
+.q-opts.svc .q-opt{min-height:64px;padding:12px 16px;gap:14px}
+.q-opts.svc .q-opt svg{flex:0 0 26px;width:26px;height:26px}
+.q-opts.svc .q-opt span{display:flex;flex-direction:column;gap:2px;font:700 1.02rem/1.25 var(--f-body)}
+.q-opts.svc .q-opt small{margin:0;font-size:.86rem;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-opt,.q-opt span{overflow-wrap:normal;word-break:normal;hyphens:manual}

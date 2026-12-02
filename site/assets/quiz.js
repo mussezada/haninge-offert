@@ -40,11 +40,11 @@
   function svg(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (I[n] || "") + "</svg>"; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
-  var SERVICE = { id: "tjanst", label: "Tjänst", title: "Vad vill du ha hjälp med?", options: [
+  var SERVICE = { id: "tjanst", label: "Tjänst", title: "Vad vill du ha hjälp med?", list: true, svc: true, options: [
     { v: "Inomhusmålning", t: "Inomhusmålning", d: "Väggar, tak, snickerier", i: "roller", k: "inomhusmalning" },
-    { v: "Fasadmålning", t: "Fasad / utomhusmålning", d: "Fasad, fönster, dörrar", i: "house", k: "fasadmalning" },
+    { v: "Fasadmålning", t: "Fasadmålning", d: "Fasad, fönster och dörrar", i: "house", k: "fasadmalning" },
     { v: "Renovering", t: "Renovering med måleri", d: "Ej badrumsrenovering", i: "hammer", k: "renovering" },
-    { v: "Annat måleri", t: "Annat måleri", d: "T.ex. specialmålning", i: "brush", k: "annat" }
+    { v: "Annat måleri", t: "Annat måleri", d: "T.ex. dörrar eller specialmålning", i: "brush", k: "annat" }
   ] };
 
   var OBJECT = {
@@ -135,7 +135,7 @@
       } else {
         inner = '<p class="q-label">' + esc(q.label) + '</p><h3 class="q">' + esc(q.title) + "</h3>" +
           (q.sub ? '<p class="q-sub">' + esc(q.sub) + "</p>" : "") +
-          '<div class="q-opts' + (q.list ? " list" : "") + '">' +
+          '<div class="q-opts' + (q.list ? " list" : "") + (q.svc ? " svc" : "") + '">' +
           q.options.map(function (o) {
             var sel = (q.id === "tjanst" ? st.svc === o.k : st.a[q.id] && st.a[q.id].v === o.v) ? " sel" : "";
             return '<button type="button" class="q-opt' + sel + '" data-v="' + esc(o.v) + '">' + svg(o.i) +
